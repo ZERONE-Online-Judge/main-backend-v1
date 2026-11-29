@@ -1,0 +1,41 @@
+# ZOJ Main Backend
+
+`zoj.kr` 홈페이지에 공개하는 서비스 목록과 대회 운영 이력을 제공합니다. 목록의 원본은 [`zoj_main/catalog.json`](zoj_main/catalog.json)입니다. Main은 자체 컨테이너에서 동작하며 서비스 로그인, 제출, 프로젝트 데이터와 별도의 API를 사용합니다.
+
+| 주소 | 응답 |
+| --- | --- |
+| `/api/main/v1/catalog` | 서비스 이름·공개 주소·준비 상태와 운영 이력 |
+| `/api/main/v1/health` | Main API 준비 상태 |
+| `/healthz` | 정적 웹 게이트웨이 상태 |
+
+## Core VM에서 실행
+
+Docker Engine과 Compose가 설치된 Linux VM에서 두 저장소를 같은 위치에 체크아웃합니다.
+
+```sh
+cd /opt/zoj
+git clone https://github.com/ZERONE-Online-Judge/main-frontend-v1.git main_frontend_v1
+git clone https://github.com/ZERONE-Online-Judge/main-backend-v1.git main_backend_v1
+cd main_backend_v1
+python3 ../main_frontend_v1/source/render_catalog.py --check
+docker compose config --quiet
+docker compose up -d --build --wait
+```
+
+`127.0.0.1:8080`에 웹을 노출하며 API 컨테이너에는 호스트 포트를 할당하지 않습니다. `zoj.kr` TLS 게이트웨이가 `/`·`/assets/`·`/api/main/`을 Main 웹으로 전달하도록 구성합니다. 게이트웨이에서 `/api/main/` 규칙은 기존 Contest API 호환 규칙보다 우선합니다. Core VM과 다른 호스트에서 게이트웨이를 운영한다면 사설망의 전용 중계 또는 내부 TLS로 연결합니다. 포트나 이미지 태그를 지정할 때는 [환경 변수 예시](.env.example)를 사용합니다.
+
+```sh
+curl -fsS http://127.0.0.1:8080/healthz
+curl -fsS http://127.0.0.1:8080/api/main/v1/health
+curl -fsS http://127.0.0.1:8080/api/main/v1/catalog
+```
+
+정적 홈은 API 재기동 중에도 표시됩니다. 상태 페이지에서는 웹과 API 경로를 각각 검사합니다.
+
+## 카탈로그 수정
+
+이 저장소의 목록을 수정한 뒤 Main Frontend에서 `python3 source/render_catalog.py`를 실행하고 `dist/index.html`을 함께 갱신합니다. 같은 변경의 두 릴리스를 배포해야 홈에서 표시하는 정보와 API가 일치합니다.
+
+```sh
+python3 -m unittest discover -s tests -v
+```

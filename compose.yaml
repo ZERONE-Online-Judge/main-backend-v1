@@ -1,0 +1,27 @@
+name: zoj-main
+
+services:
+  web:
+    image: ${MAIN_WEB_IMAGE:-zoj-main-web:local}
+    build: ../main_frontend_v1
+    ports:
+      - "127.0.0.1:${MAIN_WEB_PORT:-8080}:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/healthz]
+      interval: 15s
+      timeout: 3s
+      retries: 4
+
+  backend:
+    image: ${MAIN_API_IMAGE:-zoj-main-api:local}
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/api/main/v1/health', timeout=2).close()"]
+      interval: 15s
+      timeout: 3s
+      retries: 4

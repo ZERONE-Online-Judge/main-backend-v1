@@ -1,0 +1,46 @@
+{
+  "services": [
+    {
+      "id": "contest",
+      "name": "ZOJ Contest",
+      "description": "대회에 참가해 코드를 제출하거나, 대회를 열고 채점과 순위표를 운영하세요.",
+      "status": "available",
+      "url": "https://contest.zoj.kr/contests",
+      "action": "대회 목록"
+    },
+    {
+      "id": "editor",
+      "name": "ZOJ Editor",
+      "description": "문제를 함께 만들고, 테스트 데이터와 풀이를 검증해 대회에 쓸 패키지를 준비하세요.",
+      "status": "available",
+      "url": "https://editor.zoj.kr/",
+      "action": "에디터 열기"
+    },
+    {
+      "id": "problems",
+      "name": "ZOJ Problems",
+      "description": "평소에도 알고리즘 문제를 풀고 문제집을 만들 수 있는 공간입니다.",
+      "status": "in_preparation"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-15",
+      "name": "2026 DSPC",
+      "organization": "단국대학교 알고리즘 동아리 SWAG",
+      "team_count": 14
+    },
+    {
+      "date": "2026-11-12",
+      "name": "2026 ZOAC",
+      "organization": "한양대학교 ERICA 학회 영과일",
+      "team_count": 16
+    },
+    {
+      "date": "2026-05-28",
+      "name": "2026 HEPC",
+      "organization": "한양대학교 ERICA 학회 영과일",
+      "team_count": 30
+    }
+  ]
+}
