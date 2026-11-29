@@ -1,0 +1,8 @@
+# Include in the HTTPS server for contest.zoj.kr. Retire the previous /support
+# redirect to zoj.kr, or place these routes ahead of the broader redirect.
+location ~ ^/support(?:/(?:guide|rules|help|contact))?/?$ {
+    proxy_pass ${ZOJ_CONTEST_LEGACY_UPSTREAM};
+    proxy_set_header Host contest.zoj.kr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}

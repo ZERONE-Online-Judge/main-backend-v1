@@ -25,6 +25,8 @@ docker compose up -d --build --wait
 
 `127.0.0.1:8080`에 웹을 노출하며 API 컨테이너에는 호스트 포트를 할당하지 않습니다. `zoj.kr` TLS 게이트웨이는 [Nginx 예시](deploy/nginx/apex-server.conf.template)로 Main과 기존 Contest 주소를 연결합니다. `ZOJ_CONTEST_LEGACY_UPSTREAM`은 기존 Contest 내부 게이트웨이 주소로 치환합니다. Core VM과 다른 호스트에서 게이트웨이를 운영한다면 사설망의 전용 중계 또는 내부 TLS로 연결합니다. 포트나 이미지 태그를 지정할 때는 [환경 변수 예시](.env.example)를 사용합니다.
 
+대회 참가 규정·도움말·문의는 [Contest 지원 경로 예시](deploy/nginx/contest-support.conf.template)처럼 Contest 프론트로 전달합니다. Contest 프론트 배포 뒤 `contest.zoj.kr/support/rules`, `/support/help`, `/support/contact`가 같은 호스트에서 열리는지 확인하고 Main을 배포합니다. 이 순서로 전환하면 기존 Main 규정 주소가 Contest로 이동할 때 리디렉션이 반복되지 않습니다.
+
 ```sh
 curl -fsS http://127.0.0.1:8080/healthz
 curl -fsS http://127.0.0.1:8080/api/main/v1/health

@@ -6,7 +6,7 @@ location ^~ /api/main/ {
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 
-location ~ ^/(?:contests|operator|share|presentation|login|sso/return|editor|about|notices|judge-status|support)(?:/|$) {
+location ~ ^/(?:contests|operator|share|presentation|login|sso/return|editor)(?:/|$) {
     add_header Cache-Control "no-store" always;
     add_header Referrer-Policy "no-referrer" always;
     return 302 https://contest.zoj.kr$request_uri;
