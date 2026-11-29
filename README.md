@@ -22,7 +22,7 @@ docker compose config --quiet
 docker compose up -d --build --wait
 ```
 
-`127.0.0.1:8080`에 웹을 노출하며 API 컨테이너에는 호스트 포트를 할당하지 않습니다. `zoj.kr` TLS 게이트웨이가 `/`·`/assets/`·`/api/main/`을 Main 웹으로 전달하도록 구성합니다. 게이트웨이에서 `/api/main/` 규칙은 기존 Contest API 호환 규칙보다 우선합니다. Core VM과 다른 호스트에서 게이트웨이를 운영한다면 사설망의 전용 중계 또는 내부 TLS로 연결합니다. 포트나 이미지 태그를 지정할 때는 [환경 변수 예시](.env.example)를 사용합니다.
+`127.0.0.1:8080`에 웹을 노출하며 API 컨테이너에는 호스트 포트를 할당하지 않습니다. `zoj.kr` TLS 게이트웨이는 [Nginx 예시](deploy/nginx/apex-server.conf.template)로 Main과 기존 Contest 주소를 연결합니다. `ZOJ_CONTEST_LEGACY_UPSTREAM`은 기존 Contest 내부 게이트웨이 주소로 치환합니다. Core VM과 다른 호스트에서 게이트웨이를 운영한다면 사설망의 전용 중계 또는 내부 TLS로 연결합니다. 포트나 이미지 태그를 지정할 때는 [환경 변수 예시](.env.example)를 사용합니다.
 
 ```sh
 curl -fsS http://127.0.0.1:8080/healthz
