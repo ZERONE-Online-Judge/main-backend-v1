@@ -5,13 +5,13 @@
       "name": "ZOJ Contest",
       "description": "대회에 참가해 코드를 제출하거나, 대회를 열고 채점과 순위표를 운영하세요.",
       "status": "available",
-      "url": "https://contest.zoj.kr/contests",
-      "action": "대회 목록"
+      "url": "https://contest.zoj.kr/",
+      "action": "Contest 열기"
     },
     {
       "id": "editor",
       "name": "ZOJ Editor",
-      "description": "문제를 함께 만들고, 테스트 데이터와 풀이를 검증해 대회에 쓸 패키지를 준비하세요.",
+      "description": "직관적인 흐름으로 문제를 만들고 검증하세요. Polygon 형식으로 내보내거나 ZOJ Contest에 등록할 수 있습니다.",
       "status": "available",
       "url": "https://editor.zoj.kr/",
       "action": "에디터 열기"
