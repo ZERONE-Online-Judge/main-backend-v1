@@ -17,6 +17,8 @@ services:
     image: ${MAIN_API_IMAGE:-zoj-main-api:local}
     build: .
     restart: unless-stopped
+    environment:
+      MAIN_CONTEST_API_ORIGIN: ${MAIN_CONTEST_API_ORIGIN:-https://contest.zoj.kr}
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

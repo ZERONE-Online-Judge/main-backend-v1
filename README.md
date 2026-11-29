@@ -5,6 +5,7 @@
 | 주소 | 응답 |
 | --- | --- |
 | `/api/main/v1/catalog` | 서비스 이름·공개 주소·준비 상태와 운영 이력 |
+| `/api/main/v1/contests` | 진행 중·예정·종료 순서의 공개 대회 최대 4개 |
 | `/api/main/v1/health` | Main API 준비 상태 |
 | `/healthz` | 정적 웹 게이트웨이 상태 |
 
@@ -31,6 +32,8 @@ curl -fsS http://127.0.0.1:8080/api/main/v1/catalog
 ```
 
 정적 홈은 API 재기동 중에도 표시됩니다. 상태 페이지에서는 웹과 API 경로를 각각 검사합니다.
+
+대회 미리보기는 `MAIN_CONTEST_API_ORIGIN`의 `/api/public/contests`에서 인증 없이 조회합니다. 제목, 주최, 일정, 공개 상태만 선별하며 기존 순위표와 대회 목록은 Contest에서 제공됩니다. Contest를 조회할 수 없으면 `meta.available: false`로 응답합니다.
 
 ## 카탈로그 수정
 
